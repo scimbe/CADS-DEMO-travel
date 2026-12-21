@@ -10,7 +10,7 @@ FORCE=1 bash osrm/build-graph.sh
 ```
 
 `build-graph.sh` is otherwise idempotent — it skips a step whose output file already exists.
-**Caveat discovered live during this repo's own build**: `osrm-partition` (OSRM v5.25.0) writes
+**Caveat discovered live during this repo's own build**: `osrm-partition` (observed with OSRM v5.25.0) writes
 an *interim* `bremen-latest.osrm.cells` file as part of computing the bisection — do not use that
 file's presence to decide whether `osrm-customize` has already run (a real bug this repo's own
 build hit: that check skipped `osrm-customize` entirely, leaving no `.osrm.mldgr`, which

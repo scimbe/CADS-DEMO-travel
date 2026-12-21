@@ -64,13 +64,13 @@ test("buildFormatRequest: hands the model the bridge's route facts as a tool res
     toolCallId: "call_abc123",
     preference: "avoid_highways",
     routeFacts: { distance_m: 23678.3, duration_s: 2275.3 },
-    provenance: { engine: "osrm-backend v5.25.0 / MLD", dataset: "bremen-latest" },
+    provenance: { engine: "osrm-backend v6.0.0 / MLD", dataset: "bremen-latest" },
   });
   const toolMsg = req.messages.find((m) => m.role === "tool");
   assert.ok(toolMsg, "expected a tool-result message");
   const payload = JSON.parse(toolMsg.content);
   assert.equal(payload.route.distance_m, 23678.3);
-  assert.equal(payload.provenance.engine, "osrm-backend v5.25.0 / MLD");
+  assert.equal(payload.provenance.engine, "osrm-backend v6.0.0 / MLD");
   const finalSystemMsg = req.messages[req.messages.length - 1];
   assert.match(finalSystemMsg.content, /ROUTE_FACTS/);
   assert.match(finalSystemMsg.content, /niemals berechnet/);

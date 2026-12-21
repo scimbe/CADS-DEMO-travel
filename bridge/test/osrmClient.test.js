@@ -21,16 +21,16 @@ test("osrmClient: fastest — pinned Bremen fixture (live engine)", async () => 
   const { raw } = await routeQuery(ORIGIN, DESTINATION, {});
   assert.equal(raw.code, "Ok");
   const route = raw.routes[0];
-  assert.equal(route.distance, 29606.9);
-  assert.equal(route.duration, 2041.3);
+  assert.equal(route.distance, 29658.3);
+  assert.equal(route.duration, 2042.2);
 });
 
 test("osrmClient: avoid_highways (exclude=motorway) — pinned Bremen fixture (live engine)", async () => {
   const { raw } = await routeQuery(ORIGIN, DESTINATION, { exclude: "motorway" });
   assert.equal(raw.code, "Ok");
   const route = raw.routes[0];
-  assert.equal(route.distance, 23678.3);
-  assert.equal(route.duration, 2275.3);
+  assert.equal(route.distance, 23717.9);
+  assert.equal(route.duration, 2274.5);
   // The real trade-off the routing engine (not an LLM) surfaces: shorter distance, longer time.
   const fastest = (await routeQuery(ORIGIN, DESTINATION, {})).raw.routes[0];
   assert.ok(route.distance < fastest.distance);
