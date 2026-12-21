@@ -45,8 +45,11 @@ Bremen-Vegesack), `profile=driving`.
 
 | preference | distance (m) | duration (s) | notes |
 |---|---|---|---|
-| `fastest` | 29606.9 | 2041.3 | no extra params |
-| `avoid_highways` | 23678.3 | 2275.3 | `exclude=motorway` — shorter distance, longer time: surface roads, a real trade-off |
+| `fastest` | 29658.3 | 2042.2 | no extra params |
+| `avoid_highways` | 23717.9 | 2274.5 | `exclude=motorway` — shorter distance, longer time: surface roads, a real trade-off |
+
+Re-pinned when the engine moved from OSRM 5.25.0 to 6.0.0 (same extract; the engine's car profile
+rounds slightly differently): 5.25.0 gave 29606.9 m / 2041.3 s and 23678.3 m / 2275.3 s.
 
 These two rows were captured live against a real self-hosted `osrm-routed --algorithm mld`
 instance during planning and are re-verified by `bridge/test/osrmClient.test.js` (CI, runs

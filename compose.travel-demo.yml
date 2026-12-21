@@ -32,10 +32,9 @@ services:
       # so rebuilding/rotating the dataset never requires rebuilding this image.
       - ./osrm/data:/data:ro
     healthcheck:
-      # osrm/osrm-backend's own image (Debian stretch) ships neither curl nor wget -- bash IS
-      # present, so a raw /dev/tcp connect attempt is the cheapest real liveness check available
-      # without installing anything extra into an otherwise-untouched upstream image.
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5000"]
+      # The OSRM image is Alpine based and ships neither curl nor bash, but BusyBox nc: a plain TCP
+      # connect is the cheapest real liveness check without installing anything extra.
+      test: ["CMD", "nc", "-z", "127.0.0.1", "5000"]
       interval: 10s
       timeout: 5s
       start_period: 10s

@@ -17,7 +17,7 @@ const {
 const { verify } = require("./lib/verify.js");
 
 const ENGINE_PROVENANCE = Object.freeze({
-  engine: "osrm-backend v5.25.0 / MLD",
+  engine: "osrm-backend v6.0.0 / MLD",
 });
 
 /**

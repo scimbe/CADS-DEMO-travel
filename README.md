@@ -25,7 +25,7 @@ answer, side by side, with every number checked.
 ## What's real vs. what's a known limitation
 
 **Real, built, and tested:**
-- A self-hosted OSRM `osrm-routed` service (v5.25.0, MLD algorithm) on a real extracted,
+- A self-hosted OSRM `osrm-routed` service (v6.0.0, MLD algorithm) on a real extracted,
   partitioned, customized graph of the Bremen region (real OpenStreetMap data via Geofabrik).
 - A real 2-turn LiteLLM tool-calling pipeline against the shared budget-capped
   `local-devstral-small2` key.
